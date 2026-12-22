@@ -24,7 +24,6 @@
     <Folder Include="Controllers\" />
     <Folder Include="DTOs\" />
     <Folder Include="Mapping\" />
-    <Folder Include="Common\" />
     <Folder Include="Validators\" />
     <Folder Include="Services\" />
   </ItemGroup>
