@@ -1,0 +1,11 @@
+@Mujannad.Api_HostAddress = http://localhost:5195
+
+GET {{Mujannad.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Mujannad.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
