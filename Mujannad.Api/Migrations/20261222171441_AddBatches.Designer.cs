@@ -12,8 +12,8 @@ using Mujannad.Api.Data;
 namespace Mujannad.Api.Migrations;
 
 [DbContext(typeof(ApplicationDbContext))]
-[Migration("20261222163141_initial")]
-partial class _20261222163141_initial
+[Migration("20261222171441_AddBatches")]
+partial class _20261222171441_AddBatches
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)

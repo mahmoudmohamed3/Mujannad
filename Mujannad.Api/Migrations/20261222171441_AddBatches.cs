@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Mujannad.Api.Migrations;
 
 /// <inheritdoc />
-public partial class _20261222163141_initial : Migration
+public partial class _20261222171441_AddBatches : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)

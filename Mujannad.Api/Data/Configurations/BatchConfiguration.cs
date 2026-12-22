@@ -4,7 +4,7 @@ using Mujannad.Api.Entities;
 
 namespace Mujannad.Api.Data.Conigurations;
 
-public class BatchConfigurations : IEntityTypeConfiguration<Batch>
+public class BatchConfiguration : IEntityTypeConfiguration<Batch>
 {
     public void Configure(EntityTypeBuilder<Batch> builder)
     {
