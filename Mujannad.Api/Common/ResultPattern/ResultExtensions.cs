@@ -9,19 +9,11 @@ public static class ResultExtensions
         if (result.IsSuccess)
             throw new InvalidOperationException("Cannot convert success result to a problem");
 
-        var problem = Results.Problem(statusCode: result.Error.StatusCode);
-        var problemDetails = problem.GetType().GetProperty(nameof(ProblemDetails))!.GetValue(problem) as ProblemDetails;
+        var problemDetails = TypedResults.Problem(
+            statusCode: result.Error.StatusCode,
+            detail: result.Error.Description).ProblemDetails;
 
-        problemDetails!.Extensions = new Dictionary<string, object?>
-        {
-            {
-                "errors", new[] {
-                    result.Error.Code,
-                    result.Error.Description
-
-                }
-            }
-        };
+        problemDetails.Extensions["code"] = result.Error.Code;
 
         return new ObjectResult(problemDetails);
     }
