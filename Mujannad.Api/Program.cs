@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Mujannad.Api.Data;
+using Mujannad.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +12,8 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IBatchService, BatchService>();
 
 var app = builder.Build();
 
