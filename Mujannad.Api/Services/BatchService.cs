@@ -10,6 +10,18 @@ namespace Mujannad.Api.Services;
 
 public class BatchService (ApplicationDbContext context) : IBatchService
 {
+    public async Task<IEnumerable<BatchResponse>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        var batches = await context.Batches
+            .Select(x => new BatchResponse
+            (
+                x.Id,
+                x.Date
+            )).ToListAsync(cancellationToken);
+
+
+        return batches;
+    }
 
     public async Task<Result<BatchResponse>> CreateAsync(CreateBatchRequest request, CancellationToken cancellationToken = default)
     {
@@ -26,5 +38,23 @@ public class BatchService (ApplicationDbContext context) : IBatchService
         await context.SaveChangesAsync(cancellationToken);
 
         return Result.Success(batch.ToBatchResponse());
+    }
+
+    public async Task<Result<BatchResponse>> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var batch = await context.Batches
+            .Where(x=> x.Id == id)
+            .Select(x=> new BatchResponse
+            (
+                x.Id,
+                x.Date
+            )).FirstOrDefaultAsync(cancellationToken);
+
+        if (batch is null)
+        {
+            return Result.Failure<BatchResponse>(BatchErrors.BatchNotFound);
+        }
+
+        return Result.Success(batch);
     }
 }

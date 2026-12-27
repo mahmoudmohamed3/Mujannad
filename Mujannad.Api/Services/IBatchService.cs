@@ -5,5 +5,7 @@ namespace Mujannad.Api.Services;
 
 public interface IBatchService
 {
+    Task<IEnumerable<BatchResponse>> GetAllAsync (CancellationToken cancellationToken = default);
+    Task<Result<BatchResponse>> GetByIdAsync(int id, CancellationToken cancellationToken = default);
     Task<Result<BatchResponse>> CreateAsync (CreateBatchRequest request, CancellationToken cancellationToken = default);
 }
