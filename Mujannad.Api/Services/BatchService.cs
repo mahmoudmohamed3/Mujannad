@@ -1,12 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Mujannad.Api.Common.ResultPattern;
-using Mujannad.Api.Common.ResultPattern.Errors;
-using Mujannad.Api.Data;
-using Mujannad.Api.DTOs.Batches;
-using Mujannad.Api.Entities;
-using Mujannad.Api.Mapping;
-
-namespace Mujannad.Api.Services;
+﻿namespace Mujannad.Api.Services;
 
 public class BatchService (ApplicationDbContext context) : IBatchService
 {
@@ -17,7 +9,9 @@ public class BatchService (ApplicationDbContext context) : IBatchService
             (
                 x.Id,
                 x.Date
-            )).ToListAsync(cancellationToken);
+            ))
+            .OrderByDescending(x=> x.Date)
+            .ToListAsync(cancellationToken);
 
 
         return batches;

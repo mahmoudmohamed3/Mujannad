@@ -1,10 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Mujannad.Api.Common.ResultPattern;
-using Mujannad.Api.DTOs.Batches;
-using Mujannad.Api.Services;
-
-namespace Mujannad.Api.Controllers;
+﻿namespace Mujannad.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
@@ -32,7 +26,9 @@ public class BatchesController (IBatchService batchService) : ControllerBase
     {
         var result = await _batchService.CreateAsync(request, cancellationToken);
 
-        return result.IsSuccess ? Created() : result.ToProblem();
+        return result.IsSuccess
+            ? CreatedAtAction(nameof(GetById), new { id = result.Value.Id }, result.Value)
+            : result.ToProblem();
     }
 
 

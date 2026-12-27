@@ -1,7 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using Mujannad.Api.Data;
-using Mujannad.Api.Services;
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
