@@ -9,7 +9,9 @@ public class BatchConfiguration : IEntityTypeConfiguration<Batch>
     public void Configure(EntityTypeBuilder<Batch> builder)
     {
         builder.HasKey(b => b.Id);
-        builder.HasIndex(b => b.Date).IsUnique();
+        builder.HasIndex(b => b.Date)
+            .IsUnique()
+            .HasFilter("[IsDeleted] = 0"); 
 
         builder.HasQueryFilter(b => !b.IsDeleted);
     }
