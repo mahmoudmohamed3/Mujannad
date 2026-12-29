@@ -9,4 +9,5 @@ public interface IBatchService
     Task<Result<BatchResponse>> GetByIdAsync(int id, CancellationToken cancellationToken = default);
     Task<Result<BatchResponse>> CreateAsync (BatchRequest request, CancellationToken cancellationToken = default);
     Task<Result> UpdateAsync(int id, BatchRequest request, CancellationToken cancellationToken = default);
+    Task<Result> DeleteAsync (int id, CancellationToken cancellationToken = default);
 }

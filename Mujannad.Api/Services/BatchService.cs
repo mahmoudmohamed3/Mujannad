@@ -83,5 +83,20 @@ public class BatchService (ApplicationDbContext context) : IBatchService
         return Result.Success();
     }
 
+    public async Task<Result> DeleteAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var batch = await context.Batches.FindAsync(id);
+        if (batch is null)
+        {
+            return Result.Failure(BatchErrors.BatchNotFound);
+        }
+
+        batch.IsDeleted = true;
+        batch.UpdatedAt = DateTime.UtcNow;
+        await context.SaveChangesAsync(cancellationToken);
+
+        return Result.Success();
+    }
+
 
 }

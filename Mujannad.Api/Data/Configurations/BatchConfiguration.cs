@@ -10,5 +10,7 @@ public class BatchConfiguration : IEntityTypeConfiguration<Batch>
     {
         builder.HasKey(b => b.Id);
         builder.HasIndex(b => b.Date).IsUnique();
+
+        builder.HasQueryFilter(b => !b.IsDeleted);
     }
 }
