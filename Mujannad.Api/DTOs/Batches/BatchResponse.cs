@@ -2,5 +2,7 @@
 
 public record BatchResponse(
     int Id,
-    DateOnly Date
+    DateOnly Date,
+    DateTime CreatedAt,
+    DateTime? UpdatedAt
 );

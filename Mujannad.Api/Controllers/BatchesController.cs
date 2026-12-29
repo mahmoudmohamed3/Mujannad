@@ -6,7 +6,7 @@ public class BatchesController (IBatchService batchService) : ControllerBase
 {
     private readonly IBatchService _batchService = batchService;
 
-    [HttpGet]
+    [HttpGet("getAll")]
     public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
     {
         var batches = await _batchService.GetAllAsync(cancellationToken);
@@ -21,8 +21,8 @@ public class BatchesController (IBatchService batchService) : ControllerBase
         return result.IsSuccess ? Ok(result.Value) : result.ToProblem();
     }
 
-    [HttpPost]
-    public async Task<IActionResult> Create (CreateBatchRequest request, CancellationToken cancellationToken)
+    [HttpPost("")]
+    public async Task<IActionResult> Create (BatchRequest request, CancellationToken cancellationToken)
     {
         var result = await _batchService.CreateAsync(request, cancellationToken);
 
@@ -31,5 +31,12 @@ public class BatchesController (IBatchService batchService) : ControllerBase
             : result.ToProblem();
     }
 
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Update(int id, BatchRequest request, CancellationToken cancellationToken)
+    {
+        var result = await _batchService.UpdateAsync(id, request, cancellationToken);
+
+        return result.IsSuccess ? Ok() : result.ToProblem();
+    }
 
 }

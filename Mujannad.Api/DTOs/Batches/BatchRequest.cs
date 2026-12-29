@@ -1,5 +1,5 @@
 ﻿namespace Mujannad.Api.DTOs.Batches;
 
-public record CreateBatchRequest(
+public record BatchRequest(
     DateOnly Date    
 );

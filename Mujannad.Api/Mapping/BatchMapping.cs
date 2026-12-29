@@ -13,12 +13,11 @@ public static class BatchMapping
         );
     }
 
-    public static Batch ToBatch(this CreateBatchRequest request)
+    public static Batch ToBatch(this BatchRequest request)
     {
         return new Batch
         {
             Date = request.Date,
-            CreatedAt = DateTime.UtcNow
         };
     }
 }
