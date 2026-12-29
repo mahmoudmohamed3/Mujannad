@@ -36,7 +36,7 @@ public class BatchesController (IBatchService batchService) : ControllerBase
     {
         var result = await _batchService.UpdateAsync(id, request, cancellationToken);
 
-        return result.IsSuccess ? Ok() : result.ToProblem();
+        return result.IsSuccess ? NoContent() : result.ToProblem();
     }
 
 }

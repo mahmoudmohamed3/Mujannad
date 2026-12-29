@@ -9,7 +9,9 @@ public static class BatchMapping
     {
         return new BatchResponse(
             batch.Id,
-            batch.Date
+            batch.Date,
+            batch.CreatedAt,
+            batch.UpdatedAt
         );
     }
 
