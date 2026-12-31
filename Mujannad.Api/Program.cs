@@ -17,6 +17,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<IBatchService, BatchService>();
+builder.Services.AddScoped<IDepartementService, DepartementService>();
 
 var app = builder.Build();
 

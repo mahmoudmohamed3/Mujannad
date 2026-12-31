@@ -62,7 +62,7 @@ public class BatchService (ApplicationDbContext context) : IBatchService
 
     public async Task<Result> UpdateAsync(int id, BatchRequest request, CancellationToken cancellationToken = default)
     {
-        var batch = await context.Batches.FindAsync(id);
+        var batch = await context.Batches.FindAsync([id], cancellationToken);
 
         if (batch is null)
         {
@@ -85,7 +85,7 @@ public class BatchService (ApplicationDbContext context) : IBatchService
 
     public async Task<Result> DeleteAsync(int id, CancellationToken cancellationToken = default)
     {
-        var batch = await context.Batches.FindAsync(id);
+        var batch = await context.Batches.FindAsync([id], cancellationToken);
         if (batch is null)
         {
             return Result.Failure(BatchErrors.BatchNotFound);

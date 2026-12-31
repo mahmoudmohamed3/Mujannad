@@ -6,7 +6,7 @@ public class BatchesController (IBatchService batchService) : ControllerBase
 {
     private readonly IBatchService _batchService = batchService;
 
-    [HttpGet("getAll")]
+    [HttpGet]
     public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
     {
         var batches = await _batchService.GetAllAsync(cancellationToken);

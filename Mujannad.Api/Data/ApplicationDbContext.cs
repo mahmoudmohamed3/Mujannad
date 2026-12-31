@@ -1,13 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore;
-
-namespace Mujannad.Api.Data;
+﻿namespace Mujannad.Api.Data;
 
 public class ApplicationDbContext : DbContext
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
     {
     }
-    public DbSet<Entities.Batch> Batches { get; set; }
+    public DbSet<Batch> Batches { get; set; }
+    public DbSet<Departement> Departements { get; set; }
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
